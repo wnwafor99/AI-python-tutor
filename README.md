@@ -13,12 +13,6 @@ A chat app that helps beginners learn Python. Built with **Streamlit** (the web 
   - Create practice exercises
   - Give feedback on answers
 
-## Progress
-
-- [x] **Step 1:** Working chat (the page, the Gemini connection and the basic tutor prompt)
-- [x] **Step 2:** Five tutoring modules, auto mode router, token/cost counter
-- [ ] **Step 3:** Test and evaluate each module
-- [ ] **Step 4:** Report and video demo
 
 ## Files
 
