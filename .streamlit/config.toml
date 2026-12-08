@@ -1,0 +1,15 @@
+# config.toml
+# -----------------------------------------------------------------------------
+# Streamlit settings. The [theme] part sets the app's colours and fonts.
+# Colours are written as hex codes: "#RRGGBB" (red, green, blue).
+# This file has no secrets, so it IS uploaded to GitHub.
+# -----------------------------------------------------------------------------
+
+[theme]
+base = "dark"
+primaryColor = "#60A5FA"              # buttons, links, selected mode (sky blue)
+backgroundColor = "#0B1530"           # main page (night blue)
+secondaryBackgroundColor = "#16224A"  # sidebar, chat bubbles, code blocks
+textColor = "#E6EAF5"                 # soft white text
+font = "sans serif"
+baseRadius = "0.75rem"                # rounder corners

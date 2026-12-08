@@ -1,0 +1,19 @@
+
+.streamlit/secrets.toml
+.env
+
+.venv/
+
+
+__pycache__/
+*.pyc
+
+
+.DS_Store
+
+# Token log written by the app (one row per tutor reply)
+token_log.csv
+
+CLAUDE.md
+
+AI_Tutor_Final_Project_Handout.pdf
