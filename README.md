@@ -29,6 +29,7 @@ A chat app that helps beginners learn Python. Built with **Streamlit** (the web 
 | `prompts.py` | One shared tutor prompt plus one prompt per mode, each with a fixed answer format. |
 | `router.py` | Auto mode: keyword rules that pick the mode for each message. |
 | `tokens.py` | Works out what each message would cost on Gemini's paid tier, logs it to `token_log.csv`, and powers the "How text becomes tokens" demo. |
+| `evaluate.py` | Tests the router and all five modules, saves the answers and a score sheet in `evaluation/`. |
 | `requirements.txt` | The Python packages the project needs. |
 | `.streamlit/secrets.toml.example` | Template for your API key file. |
 
@@ -77,6 +78,22 @@ Pick a mode in the sidebar, or leave it on **Auto**.
    streamlit run app.py
    ```
    Your browser opens at <http://localhost:8501>.
+
+## Evaluation
+
+```bash
+python evaluate.py           # run the tests (about 2 minutes, free tier)
+python evaluate.py summary   # average the scores you filled in
+```
+
+1. **Router test** (no API calls): 18 sample messages, checks that Auto mode picks the right module.
+2. **Module test:** 3 fixed questions per module (15 in total), including the handout's example questions. Each answer is checked automatically for:
+   - **Format:** are all the module's headings there, in order?
+   - **Code:** do all the `python` code blocks have valid syntax? (checked with `ast.parse`, without running the code)
+   - **Speed, tokens and cost**
+3. Each run is saved in its own folder, `evaluation/run_<date>_<time>/`:
+   - `answers.md`: every question, what a good answer needs, and the tutor's answer
+   - `scores.csv`: score each answer from 1 to 5 for **correctness**, **clarity** and **usefulness**
 
 ## Example questions to try
 

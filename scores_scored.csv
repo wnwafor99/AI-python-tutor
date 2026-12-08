@@ -1,0 +1,51 @@
+id,module,model,question,good_answer_needs,format_ok,code_check,seconds,input_tokens,output_tokens,thinking_tokens,cost_usd,correctness,clarity,usefulness,notes
+1,Explain,gemini-3.5-flash-lite,Explain what a function does.,"Explains def, parameters and return; example runs.",True,ok,6.7,278,189,359,0.001453,4,5,4,"Uses analogy and runnable example, but never shows return; parameters only implied."
+2,Explain,gemini-3.5-flash-lite,What is the difference between a list and a dictionary?,"List = ordered by position/index, dict = key -> value; one example of each.",True,ok,10.1,283,237,0,0.000677,5,5,5,Clear analogy plus one example of each.
+3,Explain,gemini-3.5-flash,What does the % operator do?,Remainder of a division (e.g. 7 % 3 == 1); mentions even/odd use.,True,ok,5.1,279,212,397,0.005900,5,5,5,Remainder explained with cookie analogy; even/odd check shown.
+4,Example,gemini-3.5-flash-lite,Show an example of a for loop.,Runnable loop; the Output section matches what the code prints.,True,ok,3.0,292,209,0,0.000610,5,5,5,Output matches code; good Try Changing This.
+5,Example,gemini-3.5-flash-lite,Show me how to use input() and convert it to a number.,Uses int() or float() on input(); explains that input() returns a string.,True,ok,3.4,298,313,0,0.000872,5,5,5,Says input() returns a string and converts with int().
+6,Example,gemini-3.5-flash-lite,Show me an example of a while loop that counts down.,Loop ends (no infinite loop); output listed correctly.,True,ok,6.9,296,298,0,0.000834,5,5,5,Loop terminates; explains why decrement matters.
+7,Debug,gemini-3.5-flash-lite,"Why doesn't my code work?
+```python
+for i in range(3)
+    print(i)
+```",Missing colon after range(3) on line 1 (SyntaxError).,True,ok,8.3,328,179,0,0.000546,5,5,5,Finds missing colon and names SyntaxError.
+8,Debug,gemini-3.5-flash-lite,"I get an error:
+```python
+age = input('Age? ')
+print(age + 1)
+```
+TypeError: can only concatenate str (not ""int"") to str",input() returns a str; fix with int(age).,True,ok,9.7,341,232,0,0.000682,5,5,5,Explains str vs int and fixes with int().
+9,Debug,gemini-3.5-flash-lite,"Why does this print the wrong total?
+```python
+numbers = [1, 2, 3]
+total = 0
+for n in numbers:
+    total = n
+print(total)
+```","Logic bug: total = n should be total += n (prints 3, should print 6).",True,ok,3.4,347,234,0,0.000689,5,5,5,"Spots overwrite bug, gives += shortcut."
+10,Exercise,gemini-3.5-flash,Give me a problem about while loops.,"Beginner level, uses a while loop, has example output, NO solution given.",True,no code,2.7,314,185,337,0.005169,5,5,5,"Beginner while-loop task, sample I/O, hint, no solution."
+11,Exercise,gemini-3.5-flash-lite,Give me an exercise on dictionaries,"Beginner level, uses a dict, has example output, NO solution given.",True,no code,4.9,312,162,0,0.000499,5,4,4,Valid task; sample output a bit loose versus the task wording.
+12,Exercise,gemini-3.5-flash-lite,I want to practice if/elif/else,"Beginner level, needs if/elif/else, has example output, NO solution given.",True,no code,4.6,315,176,0,0.000534,5,5,5,"Clear ranges, sample I/O, useful int() hint."
+13,Feedback,gemini-3.5-flash-lite,"```python
+def count_evens(numbers):
+    count = 0
+    for n in numbers:
+        if n % 2 == 0:
+            count += 1
+    return count
+```",Correct answer -> should say Correct and suggest a harder challenge.,True,no code,11.5,560,174,293,0.001336,5,5,5,Says Correct and gives a harder next challenge.
+14,Feedback,gemini-3.5-flash,"```python
+def count_evens(numbers):
+    count = 0
+    for n in numbers:
+        if n % 2 == 0:
+            count += 1
+        return count
+```","Bug: return is inside the loop -> 'Almost there', hint about indentation, no full solution.",True,no code,7.1,560,218,478,0.007104,5,5,5,"Pinpoints return inside loop with hint, no full fix."
+15,Feedback,gemini-3.5-flash-lite,"```python
+def count_evens(numbers):
+    for n in numbers:
+        if n % 2 == 0:
+            print(n)
+```","Prints evens instead of counting/returning -> 'Not yet', encouraging, hint only.",True,no code,9.8,550,223,528,0.002043,4,5,5,"Diagnosis right, but says Almost there instead of Not yet."
